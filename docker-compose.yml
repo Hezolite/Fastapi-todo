@@ -1,0 +1,29 @@
+services:
+  todo:
+    build: ./todo_app
+    image: ${DOCKERHUB_USER:-local}/fastapi-todo:1.0.0
+    container_name: todo-service
+    ports:
+      - "8000:80"
+    volumes:
+      - todo_data:/app/data
+    restart: unless-stopped
+
+  shorturl:
+    build: ./shorturl_app
+    image: ${DOCKERHUB_USER:-local}/fastapi-shorturl:1.0.0
+    container_name: shorturl-service
+    ports:
+      - "8001:80"
+    volumes:
+      - shorturl_data:/app/data
+    environment:
+      # Внешний адрес сервиса — используется при сборке коротких ссылок
+      BASE_URL: http://localhost:8001
+    restart: unless-stopped
+
+volumes:
+  todo_data:
+    name: todo_data
+  shorturl_data:
+    name: shorturl_data
