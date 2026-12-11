@@ -72,7 +72,7 @@ uvicorn main:app --reload --port 8001
 
 > **Windows PowerShell.** В `powershell.exe` (Windows PowerShell 5.1) `curl` — это алиас командлета
 > `Invoke-WebRequest`, поэтому примеры с `-H` и `-d` падают с ошибкой
-> `Не удается привязать параметр "Headers" ... System.String -> System.Collections.IDictionary`.
+> `Не удается привязать параметр "Headers" ... System.String -> System.Collections.IDictionary` (по крайней мере так было у меня).
 > Рабочие варианты: использовать `curl.exe` (настоящий curl) либо примеры из раздела
 > [PowerShell (Windows)](#powershell-windows).
 
